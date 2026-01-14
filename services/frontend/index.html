@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopify Analytics AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Markdown rendering for LLM responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Shopify Analytics AI</h1>
+            <p class="subtitle">Ask questions about your store</p>
+        </header>
+
+        <main>
+            <!-- Store Connection Section -->
+            <section id="connect-section" class="card">
+                <h2>Connect Your Store</h2>
+                <div class="form-group">
+                    <label for="shop-domain">Store Domain</label>
+                    <input
+                        type="text"
+                        id="shop-domain"
+                        placeholder="your-store.myshopify.com"
+                        autocomplete="off"
+                    >
+                </div>
+                <button id="connect-btn" class="btn btn-primary">Connect to Shopify</button>
+                <div id="connection-status" class="status"></div>
+            </section>
+
+            <!-- Question Section (hidden until connected) -->
+            <section id="question-section" class="card hidden">
+                <h2>Ask a Question</h2>
+                <div class="connected-store">
+                    <span class="label">Connected to:</span>
+                    <span id="connected-shop" class="shop-name"></span>
+                    <div class="store-actions">
+                        <button id="disconnect-btn" class="btn btn-small btn-secondary">Disconnect</button>
+                        <button id="clear-session-btn" class="btn btn-small btn-secondary">Clear Session</button>
+                        <button id="clear-cache-btn" class="btn btn-small btn-secondary">Clear Cache</button>
+                        <a href="/dashboard" target="_blank" class="btn btn-small btn-secondary">Metrics</a>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="question-input">Your Question</label>
+                    <textarea
+                        id="question-input"
+                        placeholder="e.g., What were my top 5 selling products last week?"
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="example-questions">
+                    <p>Example questions:</p>
+                    <ul>
+                        <li><button class="example-btn">How many units of my best seller will I need next month?</button></li>
+                        <li><button class="example-btn">Which products are likely to go out of stock in 7 days?</button></li>
+                        <li><button class="example-btn">What were my top 5 selling products last week?</button></li>
+                        <li><button class="example-btn">Which customers placed repeat orders in the last 90 days?</button></li>
+                    </ul>
+                </div>
+
+                <button id="ask-btn" class="btn btn-primary">Ask Question</button>
+            </section>
+
+            <!-- Response Section -->
+            <section id="response-section" class="card hidden">
+                <h2>Analysis Result</h2>
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing your data...</p>
+                </div>
+                <div id="response-content">
+                    <div class="response-header">
+                        <span id="intent-badge" class="badge"></span>
+                        <span id="confidence-badge" class="badge"></span>
+                    </div>
+                    <div id="answer" class="answer"></div>
+                </div>
+            </section>
+
+
+            <!-- Conversation History Section -->
+            <section id="history-section" class="card hidden">
+                <div class="history-header">
+                    <h2>Conversation History</h2>
+                    <button id="clear-history-btn" class="btn btn-small btn-secondary">Clear History</button>
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ by Rishav Ghosh - Built for Shopify Store Owners</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
